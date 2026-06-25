@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hidalgo: Radiografía Turística - SECTURH</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- FontAwesome for icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            hidalgo: {
+              gold: '#C59B27',
+              darkgold: '#9A771C',
+              green: '#1E4620',
+              darkgreen: '#0F2610',
+              earth: '#F4F1EA',
+              charcoal: '#2D312E'
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700;800&display=swap');
+    body {
+      font-family: 'Montserrat', sans-serif;
+    }
+  </style>
+</head>
+<body class="bg-gradient-to-br from-hidalgo-earth via-white to-gray-100 min-h-screen text-hidalgo-charcoal">
+
+  <!-- Header / Hero -->
+  <header class="bg-gradient-to-r from-hidalgo-darkgreen to-hidalgo-green text-white py-8 px-6 shadow-md relative overflow-hidden">
+    <div class="absolute inset-0 opacity-10 bg-[radial-gradient(#C59B27_1px,transparent_1px)] [background-size:16px_16px]"></div>
+    <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center relative z-10 gap-4">
+      <div class="text-center md:text-left">
+        <span class="bg-hidalgo-gold text-hidalgo-darkgreen text-xs font-bold uppercase px-3 py-1 rounded-full tracking-wider">Estadísticas Oficiales</span>
+        <h1 class="text-3xl md:text-4xl font-extrabold mt-2 tracking-tight">HIDALGO: <span class="text-hidalgo-gold">Radiografía Turística</span></h1>
+        <p class="text-gray-300 text-sm mt-1">Análisis macroeconómico, cultural y de diversificación del destino | Secturh - INAH</p>
+      </div>
+      <div class="flex gap-2">
+        <button onclick="window.print()" class="bg-white/10 hover:bg-white/20 transition px-4 py-2 rounded-lg text-sm font-semibold flex items-center gap-2 border border-white/20">
+          <i class="fa-solid fa-print"></i> Imprimir Reporte
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto p-4 md:p-6 space-y-6">
+
+    <!-- KPI Grid -->
+    <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      <!-- Card 1 -->
+      <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 flex items-center gap-4 transition-all hover:shadow-md hover:-translate-y-1">
+        <div class="p-4 bg-hidalgo-gold/10 rounded-xl text-hidalgo-darkgold">
+          <i class="fa-solid fa-hand-holding-dollar text-2xl"></i>
+        </div>
+        <div>
+          <p class="text-xs text-gray-500 font-semibold uppercase tracking-wider">Derrama Económica</p>
+          <p class="text-2xl font-bold text-hidalgo-darkgreen">+$9,000M</p>
+          <p class="text-xs text-green-600 font-medium"><i class="fa-solid fa-arrow-up"></i> Acumulado Gestión</p>
+        </div>
+      </div>
+      <!-- Card 2 -->
+      <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 flex items-center gap-4 transition-all hover:shadow-md hover:-translate-y-1">
+        <div class="p-4 bg-hidalgo-green/10 rounded-xl text-hidalgo-green">
+          <i class="fa-solid fa-chart-line text-2xl"></i>
+        </div>
+        <div>
+          <p class="text-xs text-gray-500 font-semibold uppercase tracking-wider">Flujo General</p>
+          <p class="text-2xl font-bold text-hidalgo-darkgreen">+46%</p>
+          <p class="text-xs text-green-600 font-medium"><i class="fa-solid fa-arrow-trend-up"></i> Incremento de actividad</p>
+        </div>
+      </div>
+      <!-- Card 3 -->
+      <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 flex items-center gap-4 transition-all hover:shadow-md hover:-translate-y-1">
+        <div class="p-4 bg-blue-50 rounded-xl text-blue-600">
+          <i class="fa-solid fa-users text-2xl"></i>
+        </div>
+        <div>
+          <p class="text-xs text-gray-500 font-semibold uppercase tracking-wider">Afluencia Cultural</p>
+          <p class="text-2xl font-bold text-hidalgo-darkgreen">~450K</p>
+          <p class="text-xs text-gray-500 font-medium">Visitantes anuales INAH</p>
+        </div>
+      </div>
+      <!-- Card 4 -->
+      <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 flex items-center gap-4 transition-all hover:shadow-md hover:-translate-y-1">
+        <div class="p-4 bg-purple-50 rounded-xl text-purple-600">
+          <i class="fa-solid fa-award text-2xl"></i>
+        </div>
+        <div>
+          <p class="text-xs text-gray-500 font-semibold uppercase tracking-wider">Pueblos con Sabor</p>
+          <p class="text-2xl font-bold text-hidalgo-darkgreen">37</p>
+          <p class="text-xs text-purple-600 font-medium">Distintivos gastronómicos</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Content Section Tabs/Split -->
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+      
+      <!-- Col 1: Macroeconomic Deep Dive (Left & Center span) -->
+      <div class="lg:col-span-2 space-y-6">
+        <div class="bg-white rounded-2xl p-6 shadow-sm border border-gray-100">
+          <div class="flex justify-between items-center mb-6">
+            <h2 class="text-lg font-bold text-hidalgo-darkgreen flex items-center gap-2">
+              <i class="fa-solid fa-building-columns"></i> Indicadores Macroeconómicos
+            </h2>
+            <span class="text-xs text-gray-400">Datos Secturh</span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <!-- Left sub-col: Occupancy & Spend -->
+            <div class="space-y-4">
+              <div class="border border-gray-100 rounded-xl p-4 bg-gray-50/50">
+                <span class="text-xs text-gray-400 font-semibold block uppercase">Capacidad y Retención</span>
+                <span class="text-3xl font-extrabold text-hidalgo-darkgreen block mt-1">56.0%</span>
+                <span class="text-sm font-semibold text-gray-700">Ocupación Anual Promedio</span>
+                <p class="text-xs text-gray-500 mt-2">Durante temporadas de alta demanda (Semana Santa, Verano, Fin de Año) el promedio asciende del <strong>56.4% al 62.4%</strong>.</p>
+                
+                <!-- Progress visual bar -->
+                <div class="mt-3 w-full bg-gray-200 rounded-full h-2">
+                  <div class="bg-hidalgo-green h-2 rounded-full transition-all duration-1000" style="width: 56%"></div>
+                </div>
+                <div class="flex justify-between text-[10px] text-gray-400 mt-1">
+                  <span>Base: 0%</span>
+                  <span>Promedio: 56.0%</span>
+                  <span>Pico Alto: 62.4%</span>
+                </div>
+              </div>
+
+              <div class="border border-gray-100 rounded-xl p-4 bg-gray-50/50">
+                <span class="text-xs text-gray-400 font-semibold block uppercase">Estudio de Gasto Directo</span>
+                <div class="flex items-baseline gap-2 mt-1">
+                  <span class="text-3xl font-extrabold text-hidalgo-darkgreen">$510.00</span>
+                  <span class="text-xs font-bold text-gray-500">MXN</span>
+                </div>
+                <span class="text-sm font-semibold text-gray-700">Gasto Promedio por Visitante</span>
+                <p class="text-xs text-gray-500 mt-2">La Secturh reporta variaciones significativas entre excursionistas diurnos de balnearios y el turismo cultural de pernocta.</p>
+              </div>
+            </div>
+
+            <!-- Right sub-col: Formalization & Geo/Diversification -->
+            <div class="space-y-4">
+              <!-- RNT Stat Card -->
+              <div class="p-4 rounded-xl border border-gray-100 bg-gradient-to-br from-white to-hidalgo-earth flex flex-col justify-between h-[160px]">
+                <div class="flex justify-between items-start">
+                  <div>
+                    <h4 class="font-bold text-sm text-gray-800">Formalización del Sector</h4>
+                    <p class="text-xs text-gray-500">Registro Nacional de Turismo (RNT)</p>
+                  </div>
+                  <span class="bg-emerald-100 text-emerald-800 text-xs font-extrabold px-2 py-0.5 rounded">Meta</span>
+                </div>
+                <div class="my-2">
+                  <div class="flex justify-between items-baseline">
+                    <span class="text-3xl font-black text-emerald-700">98.4%</span>
+                    <span class="text-xs text-gray-400">Cumplimiento total</span>
+                  </div>
+                  <div class="w-full bg-gray-200 rounded-full h-1.5 mt-1">
+                    <div class="bg-emerald-600 h-1.5 rounded-full" style="width: 98.4%"></div>
+                  </div>
+                </div>
+                <p class="text-[11px] text-gray-500 leading-tight">Garantiza certeza de inversión, formalidad económica y combate al rezago operativo.</p>
+              </div>
+
+              <!-- Product Diversification -->
+              <div class="p-4 rounded-xl border border-gray-100 bg-gradient-to-br from-white to-hidalgo-earth flex flex-col justify-between h-[160px]">
+                <div class="flex justify-between items-start">
+                  <div>
+                    <h4 class="font-bold text-sm text-gray-800">Oferta y Diversificación</h4>
+                    <p class="text-xs text-gray-500">Comercialización de Experiencias</p>
+                  </div>
+                  <span class="bg-hidalgo-gold/20 text-hidalgo-darkgold text-xs font-extrabold px-2 py-0.5 rounded">Secturh</span>
+                </div>
+                <div class="my-1">
+                  <div class="flex items-baseline gap-2">
+                    <span class="text-2xl font-black text-hidalgo-darkgold">28</span>
+                    <span class="text-xs font-semibold text-gray-600">Productos consolidados</span>
+                  </div>
+                  <p class="text-[11px] text-gray-500 leading-tight mt-1">Estrategia para evitar la concentración. Avance del 96% con casos de éxito en Mineral del Chico y Tecozautla.</p>
+                </div>
+                <div class="flex items-center gap-1.5 text-xs text-hidalgo-darkgold font-bold">
+                  <i class="fa-solid fa-mountain-sun"></i> Geoparque UNESCO Comarca Minera: 96%
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive Simulator (Calculator) -->
+        <div class="bg-gradient-to-r from-hidalgo-green to-hidalgo-darkgreen rounded-2xl p-6 text-white shadow-sm">
+          <div class="flex items-center gap-2 mb-2">
+            <i class="fa-solid fa-calculator text-hidalgo-gold"></i>
+            <h3 class="font-bold text-base">Simulador de Estimación de Impacto</h3>
+          </div>
+          <p class="text-xs text-gray-300 mb-4">Calcula la derrama económica estimada basada en el volumen proyectado de visitantes y el gasto promedio oficial ($510 MXN).</p>
+          
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 items-center">
+            <div>
+              <label for="visitor-input" class="block text-xs font-semibold text-gray-300 mb-1">Número de Visitantes Proyectados:</label>
+              <div class="relative">
+                <input type="number" id="visitor-input" value="10000" min="1" step="500" class="w-full bg-white/10 border border-white/20 rounded-lg py-2 pl-3 pr-10 text-white font-bold focus:outline-none focus:ring-2 focus:ring-hidalgo-gold">
+                <span class="absolute right-3 top-2.5 text-xs text-gray-400">PAX</span>
+              </div>
+            </div>
+            <div class="bg-white/5 border border-white/10 p-3 rounded-xl flex flex-col justify-center text-center">
+              <span class="text-xs text-gray-400 uppercase font-semibold">Derrama Estimada Generada</span>
+              <span id="calc-result" class="text-2xl font-black text-hidalgo-gold mt-1">$5,100,000 MXN</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Col 2: Cultural Tourism (Right span) -->
+      <div class="space-y-6">
+        <div class="bg-white rounded-2xl p-6 shadow-sm border border-gray-100 flex flex-col h-full justify-between">
+          <div>
+            <div class="flex justify-between items-center mb-6">
+              <h2 class="text-lg font-bold text-hidalgo-darkgreen flex items-center gap-2">
+                <i class="fa-solid fa-landmark"></i> Turismo Cultural
+              </h2>
+              <span class="text-xs text-gray-400">INAH / Secturh</span>
+            </div>
+
+            <!-- Chart JS Area -->
+            <div class="mb-6 relative" style="height: 200px;">
+              <canvas id="culturalChart"></canvas>
+            </div>
+
+            <!-- List of spaces and highlights -->
+            <div class="space-y-4">
+              <div class="border-l-4 border-hidalgo-gold pl-3 py-1">
+                <h4 class="text-sm font-bold text-gray-800">Zona Arqueológica de Tula</h4>
+                <p class="text-xs text-gray-500">Mantiene el estatus del principal receptor arqueológico y cultural en la entidad, concentrando un estimado del 65% del turismo de este rubro.</p>
+              </div>
+
+              <div class="border-l-4 border-hidalgo-green pl-3 py-1">
+                <h4 class="text-sm font-bold text-gray-800">Museos y Exconventos</h4>
+                <p class="text-xs text-gray-500">Fuerte flujo de estudiantes y turismo académico en recintos de Actopan, Tepeapulco, Tecozautla e Ixmiquilpan.</p>
+              </div>
+
+              <div class="border-l-4 border-gray-400 pl-3 py-1">
+                <h4 class="text-sm font-bold text-gray-800">Flujo Mensual Flotante</h4>
+                <p class="text-xs text-gray-500">En promedio ordinario (fuera de vacaciones masivas), se reportan de <strong>20,000 a 22,000 visitas</strong> al mes.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Quick Tip -->
+          <div class="mt-6 p-4 bg-hidalgo-earth rounded-xl border border-gray-200/50 text-[11px] text-gray-600 leading-relaxed">
+            <span class="font-bold text-hidalgo-darkgreen block mb-1"><i class="fa-solid fa-lightbulb"></i> Reto Sectorial:</span>
+            Para balancear la estacionalidad, se prioriza articular el patrimonio arqueológico con el circuito culinario estatal (Pueblos con Sabor) y balnearios de proximidad.
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Footer -->
+    <footer class="mt-8 border-t border-gray-200 pt-6 pb-12 flex flex-col md:flex-row justify-between items-center text-xs text-gray-500 gap-4">
+      <div>
+        <p>© 2026 Infografía de Indicadores Turísticos de Hidalgo.</p>
+        <p class="mt-1">Fuentes: Sistema Datatur, Reportes de Gestión de la Secretaría de Turismo de Hidalgo (Secturh), Instituto Nacional de Antropología e Historia (INAH).</p>
+      </div>
+      <div class="flex gap-4">
+        <span class="font-semibold text-hidalgo-darkgreen"><i class="fa-solid fa-shield"></i> Datos de Acceso Público</span>
+        <span class="text-gray-300">|</span>
+        <span class="font-semibold text-hidalgo-darkgreen"><i class="fa-solid fa-calendar"></i> Actualizado a 2026</span>
+      </div>
+    </footer>
+
+  </main>
+
+  <!-- Interactive Logic -->
+  <script>
+    // 1. Calculator Logic
+    const visitorInput = document.getElementById('visitor-input');
+    const calcResult = document.getElementById('calc-result');
+    const SPENDING_RATE = 510; // 510 MXN average spending
+
+    function updateCalculation() {
+      let visitors = parseFloat(visitorInput.value) || 0;
+      if (visitors < 0) visitors = 0;
+      
+      const totalDerrama = visitors * SPENDING_RATE;
+      
+      // Format to currency MXN
+      const formatter = new Intl.NumberFormat('es-MX', {
+        style: 'currency',
+        currency: 'MXN',
+        minimumFractionDigits: 0,
+        maximumFractionDigits: 0
+      });
+      
+      calcResult.textContent = formatter.format(totalDerrama) + " MXN";
+    }
+
+    visitorInput.addEventListener('input', updateCalculation);
+    // Initialize
+    updateCalculation();
+
+    // 2. ChartJS Configuration
+    const ctx = document.getElementById('culturalChart').getContext('2d');
+    const culturalChart = new Chart(ctx, {
+      type: 'doughnut',
+      data: {
+        labels: ['Zonas Arqueológicas (Tula, etc.)', 'Museos y Exconventos'],
+        datasets: [{
+          data: [65, 35],
+          backgroundColor: [
+            '#C59B27', // Gold
+            '#1E4620'  // Green
+          ],
+          borderColor: '#ffffff',
+          borderWidth: 2,
+          hoverOffset: 4
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: {
+            position: 'bottom',
+            labels: {
+              boxWidth: 12,
+              font: {
+                family: 'Montserrat',
+                size: 11,
+                weight: 'semibold'
+              },
+              color: '#2D312E'
+            }
+          },
+          tooltip: {
+            callbacks: {
+              label: function(context) {
+                return ` ${context.label}: ${context.raw}% del flujo aproximado`;
+              }
+            }
+          }
+        },
+        cutout: '70%'
+      }
+    });
+  </script>
+</body>
+</html>
